@@ -4,8 +4,8 @@ vim.lsp.config("gopls", {
 			buildFlags = { "-tags=integration" },
 			completeUnimported = true,   -- suggest packages you haven't imported yet
 			completionBudget = "1s",
-			usePlaceholders = true,      -- function-call parameter placeholders
-			deepCompletion = true,
+			usePlaceholders = false,      -- function-call parameter placeholders
+			deepCompletion = false,
 			staticcheck = true,
 			analyses = { unusedparams = true, shadow = true },
 		},

@@ -1,6 +1,6 @@
 vim.g.mapleader = " "
 
-vim.keymap.set("n", "<leader>e", ":Lexplore<CR>", { silent = true })
+vim.keymap.set("n", "<leader>e", ":Explore<CR>", { silent = true })
 
 vim.keymap.set("n", "K", vim.lsp.buf.hover, { desc = "Show hover" })
 vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
@@ -33,6 +33,14 @@ vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><
 vim.keymap.set("n", "<leader>X", "<cmd>!chmod +x %<CR>", { silent = true, desc = "makes file executable" })
 
 vim.keymap.set("n", "<leader>re", "<cmd>restart<cr>", { desc = "Restart config :restart)" })
+
+vim.keymap.set("n", "<leader>dl", function()
+  vim.diagnostic.setloclist({ open = true })
+end, { desc = "Diagnostics (buffer) in loclist" })
+
+vim.keymap.set("n", "<leader>dq", function()
+  vim.diagnostic.setqflist({ open = true })
+end, { desc = "Diagnostics (workspace) in quickfix" })
 
 -- native undotree
 vim.keymap.set("n", "<leader>u", function()
