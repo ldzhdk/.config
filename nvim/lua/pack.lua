@@ -1,11 +1,14 @@
 vim.pack.add({
+    { src = "https://github.com/nvim-treesitter/nvim-treesitter", branch = "main" },
+    --
     "https://github.com/nvim-mini/mini.nvim",
     "https://github.com/rafamadriz/friendly-snippets",
-    { src = "https://github.com/nvim-treesitter/nvim-treesitter", branch = "main" },
     "https://github.com/neovim/nvim-lspconfig",
     "https://github.com/tpope/vim-fugitive",
     "https://github.com/ibhagwan/fzf-lua",
-    "https://github.com/olexsmir/gopher.nvim"
+    "https://github.com/olexsmir/gopher.nvim",
+    "https://github.com/m4xshen/autoclose.nvim",
+    "https://github.com/nvim-tree/nvim-tree.lua"
 })
 
 local fzf = require("fzf-lua")
@@ -17,10 +20,25 @@ vim.keymap.set("n", "<leader>fh", fzf.helptags,    { desc = "Help tags" })
 vim.keymap.set("n", "<leader>fr", fzf.oldfiles,    { desc = "Recent files" })
 vim.keymap.set("n", "<leader>fw", fzf.grep_cword,  { desc = "Grep word under cursor" })
 
+require("autoclose").setup()
+
+require("nvim-tree").setup({
+    git = {
+        enable = true,
+        ignore = false,
+        timeout = 400,
+    },
+    renderer = {
+        highlight_git = "name",      -- "none" | "icon" | "name" | "all"
+        icons = {
+            show = { git = false },
+        },
+    },
+})
+
 require("gopher").setup({})
 
 require("mini.notify").setup({
-	-- only show messages
     content = {
         format = function(notif)
             return notif.msg
