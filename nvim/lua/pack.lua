@@ -23,6 +23,10 @@ vim.keymap.set("n", "<leader>fw", fzf.grep_cword,  { desc = "Grep word under cur
 require("autoclose").setup()
 
 require("nvim-tree").setup({
+    view = {
+        side = "right",
+        width = 35,
+    },
     git = {
         enable = true,
         ignore = false,
