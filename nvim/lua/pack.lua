@@ -32,13 +32,22 @@ require("nvim-tree").setup({
         ignore = false,
         timeout = 400,
     },
+    diagnostics = {
+        enable = true,
+        show_on_dirs = true,
+        show_on_open_dirs = false,
+    },
     renderer = {
         highlight_git = "name",      -- "none" | "icon" | "name" | "all"
         icons = {
-            show = { git = false },
+            show = {
+                git = false,
+                diagnostics = false,
+            },
         },
     },
 })
+
 
 require("gopher").setup({})
 
