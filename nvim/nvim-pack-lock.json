@@ -16,6 +16,10 @@
       "rev": "f397bed1c35f29f4f85d60a210650e677a8c5cb4",
       "src": "https://github.com/olexsmir/gopher.nvim"
     },
+    "mini.animate": {
+      "rev": "e9c962aaa2c51e856ba7efd553eeaab965e782ad",
+      "src": "https://github.com/echasnovski/mini.animate"
+    },
     "mini.nvim": {
       "rev": "b8a0af521530f8ee68c738657429eab59de6a2ae",
       "src": "https://github.com/nvim-mini/mini.nvim"
@@ -35,6 +39,10 @@
     "nvim-treesitter": {
       "rev": "52773f0d13a0c11d0c3ef33c14ab6ecc1c17148b",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
+    },
+    "smear-cursor.nvim": {
+      "rev": "ddd99b36308bcbe67c507e388423d779107f2bd5",
+      "src": "https://github.com/sphamba/smear-cursor.nvim"
     },
     "vim-fugitive": {
       "rev": "3b753cf8c6a4dcde6edee8827d464ba9b8c4a6f0",
