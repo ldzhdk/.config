@@ -16,6 +16,10 @@
       "rev": "f397bed1c35f29f4f85d60a210650e677a8c5cb4",
       "src": "https://github.com/olexsmir/gopher.nvim"
     },
+    "lualine.nvim": {
+      "rev": "221ce6b2d999187044529f49da6554a92f740a96",
+      "src": "https://github.com/nvim-lualine/lualine.nvim"
+    },
     "mini.animate": {
       "rev": "e9c962aaa2c51e856ba7efd553eeaab965e782ad",
       "src": "https://github.com/echasnovski/mini.animate"

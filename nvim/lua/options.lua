@@ -1,6 +1,8 @@
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
+vim.o.showmode = false
+
 vim.opt.termguicolors = true
 
 vim.opt.nu = true
@@ -20,6 +22,8 @@ vim.opt.splitright = true
 
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
+
+vim.o.cmdheight = 0
 vim.opt.laststatus = 3
 
 vim.opt.swapfile = false
@@ -34,8 +38,8 @@ vim.opt.isfname:append("@-@")
 vim.opt.guicursor = ""
 vim.opt.scrolloff = 8
 
-vim.opt.colorcolumn = "0"
 vim.opt.signcolumn = "yes"
+vim.opt.colorcolumn = "0"
 
 vim.api.nvim_create_autocmd("TextYankPost", {
     desc = "Highlight when yanking (copying) text",

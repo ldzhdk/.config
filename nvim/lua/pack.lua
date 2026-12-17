@@ -11,6 +11,7 @@ vim.pack.add({
     "https://github.com/nvim-tree/nvim-tree.lua",
     "https://github.com/nvim-mini/mini.nvim",
     "https://github.com/tpope/vim-fugitive",
+    "https://github.com/nvim-lualine/lualine.nvim",
     -- smooth scroll / cursor
     "https://github.com/karb94/neoscroll.nvim",
     "https://github.com/sphamba/smear-cursor.nvim"
@@ -106,6 +107,15 @@ require("mini.notify").setup({
     end,
     max_width_share = 0.3,       -- window can take at most 30% of screen width (default 0.382)
     winblend = 25,
+  },
+})
+
+require("lualine").setup({
+  options = {
+    theme = "auto",
+    globalstatus = true,
+    section_separators = "",
+    component_separators = "|",
   },
 })
 
