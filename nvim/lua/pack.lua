@@ -16,28 +16,12 @@ vim.pack.add({
     "https://github.com/sphamba/smear-cursor.nvim"
 })
 
--- smooth scroll / cursor
+-- icons setup
 
--- require("neoscroll").setup({
---     mappings = {                 -- Keys to be mapped to their corresponding default scrolling animation
---         '<C-u>', '<C-d>',
---         '<C-b>', '<C-f>',
---         '<C-y>', '<C-e>',
---         'zt', 'zz', 'zb',
---     },
---     hide_cursor = true,          -- Hide cursor while scrolling
---     stop_eof = true,             -- Stop at <EOF> when scrolling downwards
---     respect_scrolloff = false,   -- Stop scrolling when the cursor reaches the scrolloff margin of the file
---     cursor_scrolls_alone = true, -- The cursor will keep on scrolling even if the window cannot scroll further
---     duration_multiplier = 0.5,   -- Global duration multiplier
---     easing = 'linear',           -- Default easing function
---     pre_hook = nil,              -- Function to run before the scrolling animation starts
---     post_hook = nil,             -- Function to run after the scrolling animation ends
---     performance_mode = false,    -- Disable "Performance Mode" on all buffers.
---     ignored_events = {           -- Events ignored while scrolling
---         'WinScrolled', 'CursorMoved'
---     },
--- })
+require("mini.icons").setup()
+MiniIcons.mock_nvim_web_devicons()
+
+-- smooth scroll / cursor
 
 require("smear_cursor").setup({
     stiffness = 0.8,
@@ -74,7 +58,7 @@ require("nvim-tree").setup({
         highlight_git = "name",      -- "none" | "icon" | "name" | "all"
         icons = {
             show = {
-                file = false,
+                file = true,
                 folder = false,
                 folder_arrow = true,
                 git = false,
@@ -87,10 +71,21 @@ require("nvim-tree").setup({
     },
 })
 
--- code formatting
+require("mini.tabline").setup({
+  show_icons = true,
+  set_vim_settings = true,      -- sets showtabline=2 (always visible)
+  tabpage_section = "right",    -- "left", "right" or "none"
+})
 
-require("gopher").setup({})
-require("autoclose").setup({})
+vim.keymap.set("n", "gt", "<cmd>bnext<cr>", { desc = "Next buffer" })
+vim.keymap.set("n", "gT", "<cmd>bprevious<cr>", { desc = "Previous buffer" })
+
+for i = 1, 9 do
+  vim.keymap.set("n", "<leader>" .. i, function()
+    local bufs = vim.fn.getbufinfo({ buflisted = 1 })
+    if bufs[i] then vim.api.nvim_set_current_buf(bufs[i].bufnr) end
+  end, { desc = "Go to buffer " .. i })
+end
 
 require("mini.notify").setup({
   content = {
@@ -113,6 +108,11 @@ require("mini.notify").setup({
     winblend = 25,
   },
 })
+
+-- code formatting
+
+require("gopher").setup({})
+require("autoclose").setup({})
 
 require("mini.cmdline").setup({
     autocorrect = { enable = false }
@@ -137,19 +137,3 @@ require("mini.completion").setup({
         auto_setup = true,
     }
 })
-
-local MiniSnippets = require("mini.snippets")
-MiniSnippets.setup({
-    snippets = {
-        MiniSnippets.gen_loader.from_lang(), -- loads friendly-snippets
-    },
-})
-MiniSnippets.start_lsp_server({ match = false })
-
-local MiniDiff = require("mini.diff")
-MiniDiff.setup({
-	source = MiniDiff.gen_source.git({ index = false }),
-})
-
-vim.keymap.set("n", "<leader>gg", "<cmd>tabnew | Git | only<cr>", { desc = "Fugitive Full Page New Tab" })
-vim.keymap.set("n", "<leader>gd", "<cmd>Gvdiffsplit<CR>", { desc = "Git diff split", })
