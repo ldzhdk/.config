@@ -88,6 +88,25 @@ for i = 1, 9 do
   end, { desc = "Go to buffer " .. i })
 end
 
+require("mini.bufremove").setup()
+
+vim.keymap.set("n", "<leader>bd", function()
+  require("mini.bufremove").delete(0)       -- 0 = current buffer
+end, { desc = "Delete buffer" })
+
+vim.keymap.set("n", "<leader>bD", function()
+  require("mini.bufremove").delete(0, true) -- force, discards unsaved changes
+end, { desc = "Delete buffer (force)" })
+
+vim.keymap.set("n", "<leader>bo", function()
+  local cur = vim.api.nvim_get_current_buf()
+  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+    if buf ~= cur and vim.bo[buf].buflisted and not vim.bo[buf].modified then
+      require("mini.bufremove").delete(buf)
+    end
+  end
+end, { desc = "Delete other buffers" })
+
 require("mini.notify").setup({
   content = {
     format = function(notif)
