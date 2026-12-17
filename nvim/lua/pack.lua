@@ -8,7 +8,8 @@ vim.pack.add({
     "https://github.com/ibhagwan/fzf-lua",
     "https://github.com/olexsmir/gopher.nvim",
     "https://github.com/m4xshen/autoclose.nvim",
-    "https://github.com/nvim-tree/nvim-tree.lua"
+    "https://github.com/nvim-tree/nvim-tree.lua",
+    "https://github.com/karb94/neoscroll.nvim"
 })
 
 local fzf = require("fzf-lua")
@@ -19,6 +20,27 @@ vim.keymap.set("n", "<leader>fb", fzf.buffers,     { desc = "Buffers" })
 vim.keymap.set("n", "<leader>fh", fzf.helptags,    { desc = "Help tags" })
 vim.keymap.set("n", "<leader>fr", fzf.oldfiles,    { desc = "Recent files" })
 vim.keymap.set("n", "<leader>fw", fzf.grep_cword,  { desc = "Grep word under cursor" })
+
+require("neoscroll").setup({
+    mappings = {                 -- Keys to be mapped to their corresponding default scrolling animation
+        '<C-u>', '<C-d>',
+        '<C-b>', '<C-f>',
+        '<C-y>', '<C-e>',
+        'zt', 'zz', 'zb',
+    },
+    hide_cursor = true,          -- Hide cursor while scrolling
+    stop_eof = true,             -- Stop at <EOF> when scrolling downwards
+    respect_scrolloff = false,   -- Stop scrolling when the cursor reaches the scrolloff margin of the file
+    cursor_scrolls_alone = true, -- The cursor will keep on scrolling even if the window cannot scroll further
+    duration_multiplier = 0.5,   -- Global duration multiplier
+    easing = 'linear',           -- Default easing function
+    pre_hook = nil,              -- Function to run before the scrolling animation starts
+    post_hook = nil,             -- Function to run after the scrolling animation ends
+    performance_mode = false,    -- Disable "Performance Mode" on all buffers.
+    ignored_events = {           -- Events ignored while scrolling
+        'WinScrolled', 'CursorMoved'
+    },
+})
 
 require("autoclose").setup()
 
@@ -41,8 +63,14 @@ require("nvim-tree").setup({
         highlight_git = "name",      -- "none" | "icon" | "name" | "all"
         icons = {
             show = {
+                file = false,
+                folder = false,
+                folder_arrow = true,
                 git = false,
                 diagnostics = false,
+                modified = false,
+                hidden = false,
+                bookmarks = true,
             },
         },
     },
@@ -52,11 +80,25 @@ require("nvim-tree").setup({
 require("gopher").setup({})
 
 require("mini.notify").setup({
-    content = {
-        format = function(notif)
-            return notif.msg
-        end,
-    },
+  content = {
+    format = function(notif)
+      return notif.msg
+    end,
+  },
+  window = {
+    config = function()
+      local has_statusline = vim.o.laststatus > 0
+      local pad = vim.o.cmdheight + (has_statusline and 1 or 0)
+      return {
+        anchor = "SW",           -- bottom left
+        col = 0,
+        row = vim.o.lines - pad,
+        border = "single",
+      }
+    end,
+    max_width_share = 0.3,       -- window can take at most 30% of screen width (default 0.382)
+    winblend = 25,
+  },
 })
 
 require("mini.cmdline").setup({
