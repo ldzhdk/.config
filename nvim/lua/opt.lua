@@ -33,13 +33,22 @@ vim.opt.undofile = true
 
 vim.opt.completeopt = "menuone,noselect,fuzzy,nosort"
 vim.opt.shortmess:append("c")
--- vim.opt.clipboard:append("unnamedplus")
+vim.opt.clipboard:append("unnamedplus")
 vim.opt.isfname:append("@-@")
 vim.opt.guicursor = ""
 vim.opt.scrolloff = 8
 
 vim.opt.signcolumn = "yes"
 vim.opt.colorcolumn = "0"
+
+vim.opt.iskeyword:remove("_")
+
+vim.diagnostic.enable = true
+vim.diagnostic.config({
+    virtual_lines = false,
+    virtual_text = { severity = vim.diagnostic.severity.ERROR },
+    signs = { severity = { min = vim.diagnostic.severity.ERROR } },
+})
 
 vim.api.nvim_create_autocmd("TextYankPost", {
     desc = "Highlight when yanking (copying) text",

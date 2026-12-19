@@ -1,11 +1,44 @@
+require("gopher").setup({})
+require("autoclose").setup({})
+
+local treesitter = require("nvim-treesitter")
+
+local ensure_installed = {
+    "go", "rust", "typescript", "javascript", "tsx",
+    "html", "css", "json", "bash",
+    "http", "dockerfile",
+}
+
+treesitter.install(ensure_installed)
+
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "*",
+	callback = function(args)
+		local buf = args.buf
+		local ft = vim.bo[buf].filetype
+
+		local lang = vim.treesitter.language.get_lang(ft)
+		if not lang then
+			return
+		end
+
+		local ok_add = pcall(vim.treesitter.language.add, lang)
+		if not ok_add then
+			return
+		end
+
+		pcall(vim.treesitter.start, buf, lang)
+	end,
+})
+
 vim.lsp.config("gopls", {
 	settings = {
 		gopls = {
 			buildFlags = { "-tags=integration" },
-			completeUnimported = true,   -- suggest packages you haven't imported yet
+			completeUnimported = true,
 			completionBudget = "1s",
-			usePlaceholders = false,      -- function-call parameter placeholders
-			deepCompletion = false,
+			usePlaceholders = false,
+            deepCompletion = false,
 			staticcheck = true,
 			analyses = { unusedparams = true, shadow = true },
 		},
@@ -17,11 +50,6 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 	callback = function()
 		local params = vim.lsp.util.make_range_params()
 		params.context = {only = {"source.organizeImports"}}
-		-- buf_request_sync defaults to a 1000ms timeout. Depending on your
-		-- machine and codebase, you may want longer. Add an additional
-		-- argument after params if you find that you have to write the file
-		-- twice for changes to be saved.
-		-- E.g., vim.lsp.buf_request_sync(0, "textDocument/codeAction", params, 3000)
 		local result = vim.lsp.buf_request_sync(0, "textDocument/codeAction", params)
 		for cid, res in pairs(result or {}) do
 			for _, r in pairs(res.result or {}) do

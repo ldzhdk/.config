@@ -1,11 +1,11 @@
 require("vim._core.ui2").enable({})
 
-require("options")
+require("opt")
 require("keymaps")
 require("commands")
 require("pack")
-require("treesitter")
-require("git")
 require("lsp")
+require("mini")
+require("filetree")
 
 vim.cmd.colorscheme("catppuccin")
